@@ -46,6 +46,17 @@
 
   applyTheme();
   deviceIsDark.addEventListener("change", applyTheme);
+
+  // The site around embedded tools can switch their theme without reloading them, which would lose any work.
+  if (isEmbedded) {
+    window.addEventListener("message", ({ source, data }) => {
+      if (source === window.parent && ["light", "dark", "auto"].includes(data?.theme)) {
+        choice = data.theme;
+        applyTheme();
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     applyTheme();
     document.getElementById("themeToggle").addEventListener("click", toggleTheme);
