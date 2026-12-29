@@ -102,8 +102,14 @@ npm run check
 
 Merging to `main` publishes the site.
 
+To make a release, set the new version with `npm version <version> --no-git-tag-version`, describe it in [`CHANGELOG.md`](CHANGELOG.md), and merge. Then create a GitHub release with the tag `v<version>`.
+
 Ideas for later: a guided QR mode, automatic screenshot comparisons, and offline use.
 
 ## Credits
 
 QR codes are drawn with [QRCode.js](https://www.npmjs.com/package/@qr-platform/qr-code.js). PDFs are handled by [PDF.js](https://mozilla.github.io/pdf.js/) and [pdf-lib](https://pdf-lib.js.org/).
+
+## License
+
+[MIT](LICENSE): free to use, change and share, as long as you keep the copyright notice.
