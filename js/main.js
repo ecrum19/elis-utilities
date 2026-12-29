@@ -1,9 +1,13 @@
 // Site shell: builds the navigation from the tool registry, and loads the tools, starting with the open one.
 
+import { showEmbedCode } from "./embed-code.js";
 import { TOOLS } from "./tools.js";
 import { byId } from "./utils.js";
 
 const SITE_NAME = document.title;
+
+/** The only tool to show, when the page is embedded as ?embed=<tool id>. */
+const embeddedId = new URLSearchParams(window.location.search).get("embed");
 
 const nav = byId("toolNav");
 const host = byId("toolHost");
@@ -77,7 +81,8 @@ async function openTool(tool) {
 
 // The URL hash selects the tool, so tools can be linked to and the back button works.
 function showToolFromHash() {
-  const active = TOOLS.find((tool) => tool.id === window.location.hash.slice(1)) ?? TOOLS[0];
+  const activeId = embeddedId || window.location.hash.slice(1);
+  const active = TOOLS.find((tool) => tool.id === activeId) ?? TOOLS[0];
   const loading = openTool(active);
 
   for (const [id, view] of views) {
@@ -91,6 +96,7 @@ function showToolFromHash() {
     }
   }
   document.title = `${active.name} | ${SITE_NAME}`;
+  showEmbedCode(active);
   return loading;
 }
 
@@ -99,6 +105,8 @@ window.addEventListener("hashchange", showToolFromHash);
 await showToolFromHash();
 
 // Load the other tools in the background, so they still open if the connection drops later.
-for (const tool of TOOLS) {
-  await openTool(tool);
+if (!embeddedId) {
+  for (const tool of TOOLS) {
+    await openTool(tool);
+  }
 }
