@@ -1,0 +1,26 @@
+<header class="tool-head">
+  <h2>Count words and characters</h2>
+  <p>Paste or type some text. It is counted in your browser and never sent anywhere.</p>
+</header>
+
+<section class="panel panel-body">
+  <div class="field">
+    <label for="wordCounterText">Text</label>
+    <textarea id="wordCounterText" rows="10" aria-describedby="wordCounterHint"></textarea>
+  </div>
+  <dl class="stats">
+    <div>
+      <dt>Words</dt>
+      <dd id="wordCounterWords">0</dd>
+    </div>
+    <div>
+      <dt>Characters</dt>
+      <dd id="wordCounterCharacters">0</dd>
+    </div>
+    <div>
+      <dt>Characters without spaces</dt>
+      <dd id="wordCounterNoSpaces">0</dd>
+    </div>
+  </dl>
+  <p id="wordCounterHint" class="hint">Line breaks count as spaces, and an emoji counts as one character.</p>
+</section>

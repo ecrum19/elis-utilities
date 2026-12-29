@@ -3,533 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>QR Code Workshop</title>
+    <title>Eli's Utilities</title>
     <meta
       name="description"
-      content="Interactive QR workshop generator with custom styling, logo upload, randomization, and browser-based file shrinking."
+      content="Small, free browser tools without ads, accounts, or a Pro plan: a custom QR code generator, a PDF and image shrinker, and a word and character counter."
     />
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Manrope is only used for QR labels; browsers fetch it on first use. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <header class="hero">
-        <h1>Web-based QR Code Generator and Workshop</h1>
-        <p class="hero-copy">
-          Build custom QR codes with live styling controls or switch to the file shrinker to reduce
-          scanned PDFs and large images directly in the browser.
-        </p>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#">Eli's Utilities</a>
+        <!-- Filled from js/tools.js -->
+        <nav id="toolNav" class="site-nav" aria-label="Tools"></nav>
       </header>
 
-      <nav class="tab-bar" aria-label="Application sections">
-        <button id="qrTabButton" class="tab-button is-active" type="button" data-tab-target="qr">
-          QR Workshop
-        </button>
-        <button id="shrinkerTabButton" class="tab-button" type="button" data-tab-target="shrinker">
-          File Shrinker
-        </button>
-      </nav>
-
-      <section id="qrTabPanel" class="tab-panel is-active" data-tab-panel="qr">
-        <main class="workspace">
-          <section class="control-panel" aria-label="Customization controls">
-          <form id="controlsForm" novalidate>
-            <div class="panel-heading">
-              <h2>Controls</h2>
-              <p>Adjust values below to shape the final QR style and behavior.</p>
-            </div>
-
-            <div class="control-group">
-              <div class="group-heading">
-                <h3>Payload</h3>
-                <p>Set what the QR code should encode.</p>
-              </div>
-              <label for="qrData">URL or text</label>
-              <textarea
-                id="qrData"
-                name="qrData"
-                rows="4"
-                placeholder="https://example.com/workshop"
-              >https://example.com/workshop</textarea>
-
-              <div class="grid two-up">
-                <label>
-                  Size
-                  <input id="qrSize" name="qrSize" type="range" min="180" max="620" step="10" value="360" />
-                  <span id="qrSizeValue" class="metric-value">360px</span>
-                </label>
-                <label>
-                  Margin
-                  <input id="qrMargin" name="qrMargin" type="range" min="0" max="40" step="1" value="12" />
-                  <span id="qrMarginValue" class="metric-value">12px</span>
-                </label>
-              </div>
-
-              <label for="errorCorrection" class="inline-field">
-                <span>Error correction</span>
-                <select id="errorCorrection" name="errorCorrection">
-                  <option value="L">L - 7%</option>
-                  <option value="M">M - 15%</option>
-                  <option value="Q" selected>Q - 25%</option>
-                  <option value="H">H - 30%</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="control-group">
-              <div class="group-heading">
-                <h3>Style</h3>
-                <p>Tune visual shape, corners, and color system.</p>
-              </div>
-
-              <label for="artisticPreset" class="inline-field">
-                <span>Artistic style preset</span>
-                <select id="artisticPreset" name="artisticPreset">
-                  <option value="clean" selected>Conference Navy</option>
-                  <option value="playful">Academic Teal</option>
-                  <option value="warm">Research Slate</option>
-                  <option value="neon">Institutional Indigo</option>
-                  <option value="mono">Monochrome Journal</option>
-                </select>
-              </label>
-
-              <div class="single-line-fields">
-                <label for="shape" class="inline-field">
-                  <span>General shape</span>
-                  <select id="shape" name="shape">
-                    <option value="square" selected>Square</option>
-                    <option value="circle">Circle</option>
-                  </select>
-                </label>
-
-                <label for="dotType" class="inline-field">
-                  <span>Dot style</span>
-                  <select id="dotType" name="dotType"></select>
-                </label>
-
-                <label for="cornerSquareType" class="inline-field">
-                  <span>Corner square style</span>
-                  <select id="cornerSquareType" name="cornerSquareType"></select>
-                </label>
-
-                <label for="cornerDotType" class="inline-field">
-                  <span>Corner dot style</span>
-                  <select id="cornerDotType" name="cornerDotType"></select>
-                </label>
-
-                <label for="optionalStyle" class="inline-field">
-                  <span>Optional novelty style</span>
-                  <select id="optionalStyle" name="optionalStyle"></select>
-                </label>
-                <p class="field-note">
-                  Base dot/corner selectors stay active. Novelty style only overrides the specific part listed below.
-                </p>
-                <p id="optionalStyleEffect" class="field-note field-note-strong">
-                  Active effect: None. Base dot and corner styles are used.
-                </p>
-              </div>
-
-              <label>
-                Corner sharpness
-                <input
-                  id="cornerSharpness"
-                  name="cornerSharpness"
-                  type="range"
-                  min="0"
-                  max="100"
-                  value="70"
-                />
-                <span id="cornerSharpnessValue" class="metric-value">70%</span>
-              </label>
-
-              <div class="grid three-up">
-                <label>
-                  Dot color
-                  <input id="dotColor" name="dotColor" type="color" value="#173f5f" />
-                </label>
-                <label>
-                  Corner color
-                  <input id="cornerColor" name="cornerColor" type="color" value="#20639b" />
-                </label>
-                <label>
-                  Background
-                  <input id="backgroundColor" name="backgroundColor" type="color" value="#f7fbff" />
-                </label>
-              </div>
-
-              <label class="switch-row" for="noBackground">
-                <input id="noBackground" name="noBackground" type="checkbox" />
-                <span>No background (transparent)</span>
-              </label>
-
-              <label id="previewBackgroundField" for="previewBackgroundColor" class="inline-field is-disabled">
-                <span>Preview backdrop (transparent mode)</span>
-                <input id="previewBackgroundColor" name="previewBackgroundColor" type="color" value="#f4f7fb" />
-              </label>
-              <p id="previewBackdropHelp" class="field-note">
-                Enable "No background (transparent)" to choose the preview-only backdrop color.
-              </p>
-
-              <label class="switch-row" for="enableGradient">
-                <input id="enableGradient" name="enableGradient" type="checkbox" />
-                <span>Use gradient on dots</span>
-              </label>
-
-              <div id="gradientFields" class="single-line-fields is-disabled" aria-hidden="true">
-                <label for="gradientType" class="inline-field">
-                  <span>Gradient type</span>
-                  <select id="gradientType" name="gradientType">
-                    <option value="linear" selected>Linear</option>
-                    <option value="radial">Radial</option>
-                  </select>
-                </label>
-                <label class="inline-field">
-                  <span>Start</span>
-                  <input id="gradientStart" name="gradientStart" type="color" value="#173f5f" />
-                </label>
-                <label class="inline-field">
-                  <span>End</span>
-                  <input id="gradientEnd" name="gradientEnd" type="color" value="#3caea3" />
-                </label>
-                <label>
-                  Angle
-                  <input
-                    id="gradientRotation"
-                    name="gradientRotation"
-                    type="range"
-                    min="0"
-                    max="360"
-                    value="35"
-                  />
-                  <span id="gradientRotationValue" class="metric-value">35deg</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <div class="group-heading">
-                <h3>Logo / Image</h3>
-                <p>Embed your own image and control how it is placed.</p>
-              </div>
-
-              <div class="single-line-fields">
-                <label for="imageMode" class="inline-field">
-                  <span>Image mode</span>
-                  <select id="imageMode" name="imageMode">
-                    <option value="center" selected>Center</option>
-                    <option value="overlay">Overlay</option>
-                    <option value="background">Background</option>
-                  </select>
-                </label>
-
-                <label for="logoUpload">Upload custom image</label>
-                <input id="logoUpload" name="logoUpload" type="file" accept="image/*" />
-
-                <label for="imageUrlInput">Or use image URL</label>
-                <input id="imageUrlInput" name="imageUrlInput" type="url" placeholder="https://example.com/logo.png" />
-
-                <div class="button-row">
-                  <button id="loadImageUrl" class="secondary-button" type="button">Load image URL</button>
-                </div>
-
-                <label>
-                  Image size
-                  <input
-                    id="imageSize"
-                    name="imageSize"
-                    type="range"
-                    min="0.15"
-                    max="0.5"
-                    step="0.01"
-                    value="0.28"
-                  />
-                  <span id="imageSizeValue" class="metric-value">28%</span>
-                </label>
-
-                <label>
-                  Image margin
-                  <input id="imageMargin" name="imageMargin" type="range" min="0" max="8" step="1" value="2" />
-                  <span id="imageMarginValue" class="metric-value">2 modules</span>
-                </label>
-
-                <div class="button-row">
-                  <button id="removeImage" class="secondary-button" type="button">Remove image</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <div class="group-heading">
-                <h3>Outline & Text</h3>
-                <p>Add a frame and optional label text around the QR code.</p>
-              </div>
-
-              <label class="switch-row" for="enableOutline">
-                <input id="enableOutline" name="enableOutline" type="checkbox" />
-                <span>Add outline frame</span>
-              </label>
-
-              <div id="outlineFields" class="single-line-fields is-disabled" aria-hidden="true">
-                <label>
-                  Outline thickness
-                  <input id="outlineThickness" name="outlineThickness" type="range" min="2" max="44" step="1" value="10" />
-                  <span id="outlineThicknessValue" class="metric-value">10px</span>
-                </label>
-                <label>
-                  Outline radius
-                  <input id="outlineRadius" name="outlineRadius" type="range" min="0" max="50" step="1" value="8" />
-                  <span id="outlineRadiusValue" class="metric-value">8%</span>
-                </label>
-                <label class="inline-field">
-                  <span>Outline color</span>
-                  <input id="outlineColor" name="outlineColor" type="color" value="#d4e2ee" />
-                </label>
-                <label class="inline-field">
-                  <span>Outline background</span>
-                  <input id="outlineBackground" name="outlineBackground" type="color" value="#ffffff" />
-                </label>
-              </div>
-
-              <label class="switch-row" for="enableTextDecoration">
-                <input id="enableTextDecoration" name="enableTextDecoration" type="checkbox" />
-                <span>Add text label</span>
-              </label>
-
-              <div id="textDecorationFields" class="single-line-fields is-disabled" aria-hidden="true">
-                <label>
-                  Label text
-                  <input id="textDecorationValue" name="textDecorationValue" type="text" placeholder="Scan for paper details" />
-                </label>
-                <label class="inline-field">
-                  <span>Label position</span>
-                  <select id="textDecorationPosition" name="textDecorationPosition">
-                    <option value="bottom" selected>Bottom</option>
-                    <option value="top">Top</option>
-                  </select>
-                </label>
-                <label class="inline-field">
-                  <span>Font family</span>
-                  <select id="textDecorationFont" name="textDecorationFont">
-                    <option value="Manrope" selected>Manrope</option>
-                    <option value="Helvetica">Helvetica</option>
-                    <option value="Arial">Arial</option>
-                    <option value="Verdana">Verdana</option>
-                    <option value="Trebuchet MS">Trebuchet MS</option>
-                    <option value="Georgia">Georgia</option>
-                    <option value="Times New Roman">Times New Roman</option>
-                    <option value="Courier New">Courier New</option>
-                  </select>
-                </label>
-                <label>
-                  Text size
-                  <input id="textDecorationSize" name="textDecorationSize" type="range" min="10" max="34" step="1" value="16" />
-                  <span id="textDecorationSizeValue" class="metric-value">16px</span>
-                </label>
-                <label>
-                  Text color
-                  <input id="textDecorationColor" name="textDecorationColor" type="color" value="#1f2d3d" />
-                </label>
-                <label class="inline-field">
-                  <span>Text weight</span>
-                  <select id="textDecorationWeight" name="textDecorationWeight">
-                    <option value="bold" selected>Bold</option>
-                    <option value="normal">Normal</option>
-                  </select>
-                </label>
-                <label class="inline-field">
-                  <span>Text transform</span>
-                  <select id="textDecorationTransform" name="textDecorationTransform">
-                    <option value="none" selected>None</option>
-                    <option value="uppercase">Uppercase</option>
-                    <option value="lowercase">Lowercase</option>
-                    <option value="capitalize">Capitalize</option>
-                  </select>
-                </label>
-                <label class="switch-row" for="textDecorationCurved">
-                  <input id="textDecorationCurved" name="textDecorationCurved" type="checkbox" checked />
-                  <span>Curved text</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <div class="group-heading">
-                <h3>Style Profiles</h3>
-                <p>Save and load workshop settings as JSON profiles.</p>
-              </div>
-
-              <input id="profileUpload" name="profileUpload" type="file" accept="application/json,.json" hidden />
-              <div class="button-row">
-                <button id="saveProfile" class="secondary-button" type="button">Save profile JSON</button>
-                <button id="loadProfile" class="secondary-button" type="button">Load profile JSON</button>
-              </div>
-            </div>
-
-            <div class="control-group action-row">
-              <button id="randomizeStyle" class="secondary-button" type="button">Randomize appearance</button>
-              <button id="resetDefaults" class="secondary-button" type="button">Reset defaults</button>
-            </div>
-          </form>
-        </section>
-
-        <section class="preview-panel" aria-label="QR preview and export">
-          <div class="preview-card">
-            <h2>Live Preview</h2>
-            <p id="statusText" class="status-text" aria-live="polite">Ready</p>
-            <div id="qrMount" class="qr-mount"></div>
-
-            <div class="download-row">
-              <label for="downloadFormat" class="inline-field">
-                <span>Export format</span>
-                <select id="downloadFormat" name="downloadFormat">
-                  <option value="png" selected>PNG</option>
-                  <option value="svg">SVG</option>
-                  <option value="jpeg">JPEG</option>
-                  <option value="webp">WEBP</option>
-                </select>
-              </label>
-              <button id="downloadButton" type="button">Download QR</button>
-            </div>
-          </div>
-          </section>
-        </main>
+      <section class="panel intro">
+        <p class="eyebrow">Why this exists</p>
+        <h1>Tools that just do the thing.</h1>
+        <p>
+          The internet already has plenty of sites that do this. They only ask that you fight off six ads, find the one
+          download button that is real, and start a “free” trial with your credit card. Tempting, but I built my own
+          instead. You're welcome.
+        </p>
+        <p>
+          Thanks, praise and offers of coffee can be directed to me through
+          <a href="https://ecrum19.github.io/eliascrum/" target="_blank" rel="noreferrer">my website</a> or
+          <a href="https://github.com/ecrum19" target="_blank" rel="noreferrer">GitHub</a>. Complaints can be directed
+          to the sites with the ads.
+        </p>
       </section>
 
-      <section id="shrinkerTabPanel" class="tab-panel" data-tab-panel="shrinker">
-        <main class="workspace utility-workspace">
-          <section class="control-panel" aria-label="File shrinking controls">
-            <form id="shrinkerForm" novalidate>
-              <div class="panel-heading">
-                <h2>File Shrinker</h2>
-                <p>Reduce scanned PDFs and image uploads in the browser without zipping them.</p>
-              </div>
+      <!-- Tools from tools/<id>/ are loaded here by js/main.js. -->
+      <main id="toolHost">
+        <noscript>These tools run in your browser and need JavaScript.</noscript>
+      </main>
 
-              <div class="control-group">
-                <div class="group-heading">
-                  <h3>Uploads</h3>
-                  <p>Batch upload scanned PDFs or JPG/PNG files. Each file is processed separately.</p>
-                </div>
-
-                <label for="shrinkFiles">Files</label>
-                <label for="shrinkFiles" class="file-picker-card">
-                  <span class="file-picker-kicker">Batch upload</span>
-                  <span class="file-picker-title">Choose files for compression</span>
-                  <span class="file-picker-copy">PDF, PNG, and JPG files are supported. Multiple files can be processed in one run.</span>
-                  <span class="file-picker-button">Browse files</span>
-                </label>
-                <input
-                  id="shrinkFiles"
-                  name="shrinkFiles"
-                  class="visually-hidden-input"
-                  type="file"
-                  accept=".pdf,application/pdf,image/png,image/jpeg,image/jpg"
-                  multiple
-                />
-                <div id="shrinkFilesSummary" class="summary-card">
-                  No files selected yet.
-                </div>
-                <div id="shrinkFilesList" class="results-list compact-results"></div>
-                <p id="shrinkLimitNote" class="field-note field-note-strong">
-                  Hosted mode limits total batch size to protect browser stability.
-                </p>
-                <p class="field-note">
-                  PDFs are rebuilt page-by-page as images, which is best for scanned documents and
-                  not ideal for selectable-text or vector-heavy PDFs.
-                </p>
-              </div>
-
-              <div class="control-group">
-                <div class="group-heading">
-                  <h3>Compression Settings</h3>
-                  <p>Lower scale and quality produce smaller files, but with more visible degradation.</p>
-                </div>
-
-                <div class="single-line-fields">
-                  <label>
-                    Output scale
-                    <input id="shrinkScale" name="shrinkScale" type="range" min="20" max="100" step="5" value="60" />
-                    <span id="shrinkScaleValue" class="metric-value">60%</span>
-                  </label>
-
-                  <label>
-                    Compression quality
-                    <input id="shrinkQuality" name="shrinkQuality" type="range" min="35" max="95" step="5" value="70" />
-                    <span id="shrinkQualityValue" class="metric-value">70%</span>
-                  </label>
-
-                  <label for="pdfRasterFormat" class="inline-field">
-                    <span>PDF page format</span>
-                    <select id="pdfRasterFormat" name="pdfRasterFormat">
-                      <option value="jpeg" selected>JPEG (smaller)</option>
-                      <option value="png">PNG (sharper, larger)</option>
-                    </select>
-                  </label>
-
-                  <label for="imageOutputMode" class="inline-field">
-                    <span>Image output mode</span>
-                    <select id="imageOutputMode" name="imageOutputMode">
-                      <option value="auto" selected>Auto (prefer JPEG for size)</option>
-                      <option value="jpeg">Always JPEG</option>
-                      <option value="png">Always PNG</option>
-                    </select>
-                  </label>
-
-                  <label class="switch-row" for="convertGrayscale">
-                    <input id="convertGrayscale" name="convertGrayscale" type="checkbox" />
-                    <span>Convert output to grayscale</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="control-group">
-                <div class="group-heading">
-                  <h3>Limitations</h3>
-                  <p>Keep the tradeoffs explicit before users process files.</p>
-                </div>
-                <div class="notice-card">
-                  <p>
-                    This shrinker is designed for scanned PDFs and large image uploads. PDF text,
-                    vectors, layers, forms, and annotations may be flattened during compression.
-                  </p>
-                  <p>
-                    Very large PDFs can take time and memory because pages are rendered in the
-                    browser one at a time.
-                  </p>
-                </div>
-              </div>
-
-              <div class="control-group action-row">
-                <button id="processShrinkFiles" type="submit">Shrink files</button>
-                <button id="clearShrinkResults" class="secondary-button" type="button">Clear results</button>
-              </div>
-            </form>
-          </section>
-
-          <section class="preview-panel" aria-label="File shrinking results">
-            <div class="preview-card shrinker-card">
-              <h2>Batch Results</h2>
-              <p id="shrinkerStatus" class="status-text" aria-live="polite">Ready</p>
-              <div id="shrinkerSummary" class="summary-card">
-                Upload one or more PDFs, PNGs, or JPGs and then run the shrinker.
-              </div>
-              <div id="shrinkerProjection" class="summary-card">
-                Select files to see a projected output size and likely compression behavior.
-              </div>
-              <div id="shrinkerResults" class="results-list"></div>
-            </div>
-          </section>
-        </main>
-      </section>
+      <footer class="site-footer">
+        <span>Eli's Utilities</span>
+        <span class="site-footer-separator" aria-hidden="true">|</span>
+        <a href="https://github.com/ecrum19/qr-code-generator" target="_blank" rel="noreferrer">GitHub repository</a>
+        <span class="site-footer-separator" aria-hidden="true">|</span>
+        <a href="https://github.com/ecrum19/qr-code-generator#readme" target="_blank" rel="noreferrer">Documentation</a>
+      </footer>
     </div>
 
-    <script type="module" src="./app.js"></script>
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

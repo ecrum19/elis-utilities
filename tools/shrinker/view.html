@@ -1,0 +1,97 @@
+<header class="tool-head">
+  <h2>Shrink scanned PDFs and images</h2>
+  <p>
+    Reduce file sizes without uploading anything: files are processed in your browser and never leave your computer.
+  </p>
+</header>
+
+<div class="workspace">
+  <form id="shrinkerForm" class="stack" aria-label="File shrinker settings" novalidate>
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Files</h3>
+        <p>Select one or more PDF, PNG or JPG files. Each is processed separately.</p>
+      </div>
+      <div class="panel-body">
+        <input
+          id="shrinkFiles"
+          class="visually-hidden"
+          type="file"
+          accept=".pdf,application/pdf,image/png,image/jpeg"
+          multiple
+        />
+        <label for="shrinkFiles" class="file-picker">
+          <strong>Choose files</strong>
+          <span id="shrinkFilesSummary">No files selected yet.</span>
+        </label>
+        <div id="shrinkFilesList" class="card-list"></div>
+        <p id="shrinkLimitNote" class="hint"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Compression</h3>
+        <p>Lower values give smaller files with more visible quality loss.</p>
+      </div>
+      <div class="panel-body">
+        <div class="field-grid">
+          <div class="field field--range">
+            <label for="shrinkScale">Resolution</label>
+            <output for="shrinkScale"></output>
+            <input id="shrinkScale" type="range" min="20" max="100" step="5" value="60" data-unit="%" />
+          </div>
+          <div class="field field--range">
+            <label for="shrinkQuality">JPEG quality</label>
+            <output for="shrinkQuality"></output>
+            <input id="shrinkQuality" type="range" min="35" max="95" step="5" value="70" data-unit="%" />
+          </div>
+        </div>
+        <p id="shrinkScaleHint" class="hint"></p>
+        <div class="field-grid">
+          <div class="field">
+            <label for="pdfRasterFormat">PDF pages as</label>
+            <select id="pdfRasterFormat">
+              <option value="jpeg" selected>JPEG (smaller)</option>
+              <option value="png">PNG (sharper, larger)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="imageOutputMode">Images as</label>
+            <select id="imageOutputMode">
+              <option value="auto" selected>Auto (PNG only if transparent)</option>
+              <option value="jpeg">Always JPEG</option>
+              <option value="png">Always PNG</option>
+            </select>
+          </div>
+        </div>
+        <label class="checkbox">
+          <input id="convertGrayscale" type="checkbox" />
+          Convert to grayscale
+        </label>
+        <div class="callout">
+          <p>
+            <strong>Best for scans.</strong> PDF pages are rebuilt as images, so selectable text, vectors, links and
+            form fields are flattened.
+          </p>
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <section class="panel panel-body sticky-panel" aria-labelledby="resultsHeading">
+    <div>
+      <h3 id="resultsHeading">Results</h3>
+      <p id="shrinkerStatus" class="status" role="status">Select files to begin.</p>
+    </div>
+    <div id="shrinkerProjection" class="callout" hidden></div>
+    <div class="button-row">
+      <button id="processShrinkFiles" class="btn btn--primary" type="submit" form="shrinkerForm" disabled>
+        Shrink files
+      </button>
+      <button id="clearShrinkResults" class="btn" type="button">Clear</button>
+    </div>
+    <div id="shrinkerSummary" class="callout" hidden></div>
+    <div id="shrinkerResults" class="card-list"></div>
+  </section>
+</div>
