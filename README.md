@@ -46,6 +46,12 @@ To show a different tool, change the end of the `src` address:
 
 If the tool does not fit your page, change `height`. For a dark page, add `&theme=dark` to the address, or `&theme=auto` to follow the visitor's device.
 
+If your page has its own theme button, send the new theme (`light`, `dark` or `auto`) to the iframe. The tool switches without reloading, so visitors keep their work:
+
+```js
+iframe.contentWindow.postMessage({ theme: "dark" }, "https://ecrum19.github.io");
+```
+
 ## Run it locally
 
 From the project folder, start a server and open <http://localhost:4173>:
