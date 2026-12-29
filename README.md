@@ -12,6 +12,40 @@ Small, free browser tools. No ads, no accounts, no "free" trials.
 
 Your files and text are processed in your browser and are never uploaded.
 
+## Use a tool on your own website
+
+No install, account or API key needed. Save this as `example.html` and open it in your browser:
+
+```html
+<!doctype html>
+<html lang="en">
+  <body>
+    <h1>My website</h1>
+
+    <iframe
+      src="https://ecrum19.github.io/elis-utilities/?embed=qr"
+      title="QR code generator"
+      width="100%"
+      height="800"
+      style="border: 0"
+    ></iframe>
+  </body>
+</html>
+```
+
+That's it: a working QR code generator on your page. To use it on an existing page, copy only the `<iframe>` part.
+
+To show a different tool, change the end of the `src` address:
+
+| Ending                | Shows                |
+| --------------------- | -------------------- |
+| `?embed=qr`           | QR Codes             |
+| `?embed=shrinker`     | File Shrinker        |
+| `?embed=word-counter` | Word Counter         |
+| `?embed`              | All tools, with tabs |
+
+If the tool does not fit your page, change `height`.
+
 ## Run it locally
 
 From the project folder, start a server and open <http://localhost:4173>:
@@ -39,7 +73,7 @@ There is no build step. Libraries load from a CDN, so you need to be online.
    }
    ```
 
-The tab and the link (`#my-tool`) are created for you. All tools share one page, so give element ids a unique prefix, such as `myToolInput`. For a small example to copy, see [`tools/word-counter/`](tools/word-counter/).
+The tab, the link (`#my-tool`) and the embed code are created for you. All tools share one page, so give element ids a unique prefix, such as `myToolInput`. For a small example to copy, see [`tools/word-counter/`](tools/word-counter/).
 
 ## Find your way around
 

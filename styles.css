@@ -743,6 +743,64 @@ input.visually-hidden {
   color: var(--color-danger);
 }
 
+/* ---------- Embedding in other sites ---------- */
+
+.embed-help {
+  margin-top: 20px;
+}
+
+.embed-help summary {
+  width: fit-content;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.embed-help .panel-body {
+  margin-top: 16px;
+}
+
+.embed-help .button-row {
+  align-items: center;
+}
+
+.code-block {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.embed-credit {
+  display: none;
+  margin-top: 16px;
+  font-size: var(--text-sm);
+  text-align: right;
+}
+
+[data-embed] :is(.brand, .intro, .embed-help, .site-footer),
+[data-embed="tool"] .site-header {
+  display: none;
+}
+
+[data-embed] .embed-credit {
+  display: block;
+}
+
+[data-embed] .page-shell {
+  padding: 16px 0;
+}
+
+[data-embed] .site-header {
+  margin-bottom: 20px;
+  padding: 0 0 10px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 860px) {

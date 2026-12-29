@@ -19,6 +19,14 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      // Embedded in another site: ?embed=<tool id> shows one tool, ?embed shows all of them with tabs.
+      // Set before the page is drawn, so the header and introduction do not flash.
+      const embedded = new URLSearchParams(location.search).get("embed");
+      if (embedded !== null) {
+        document.documentElement.dataset.embed = embedded ? "tool" : "all";
+      }
+    </script>
   </head>
   <body>
     <div class="page-shell">
@@ -48,6 +56,24 @@
       <main id="toolHost">
         <noscript>These tools run in your browser and need JavaScript.</noscript>
       </main>
+
+      <details id="embedHelp" class="panel embed-help">
+        <summary>Add this to your own website</summary>
+        <div class="panel-body">
+          <p>Paste this code into your page. It is free to use, and it stays up to date by itself.</p>
+          <pre id="embedCode" class="code-block" tabindex="0" aria-label="Embed code"></pre>
+          <label class="checkbox">
+            <input id="embedAll" type="checkbox" />
+            Include all tools, with tabs
+          </label>
+          <div class="button-row">
+            <button id="copyEmbedCode" class="btn" type="button">Copy code</button>
+            <p id="copyEmbedStatus" class="status" role="status"></p>
+          </div>
+        </div>
+      </details>
+
+      <p class="embed-credit">From <a href="./" target="_blank" rel="noopener">Eli's Utilities</a></p>
 
       <footer class="site-footer">
         <span>Eli's Utilities</span>
