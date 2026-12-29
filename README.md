@@ -10,7 +10,7 @@ Small, free browser tools. No ads, no accounts, no "free" trials.
 | **File Shrinker** | Makes scanned PDFs and images smaller. PDF pages become images, so their text is no longer selectable.            |
 | **Word Counter**  | Counts words and characters, with and without spaces.                                                             |
 
-Your files and text are processed in your browser and are never uploaded.
+Your files and text are processed in your browser and are never uploaded. There is a light and a dark theme; QR codes always show their real colors.
 
 ## Use a tool on your own website
 
@@ -44,7 +44,7 @@ To show a different tool, change the end of the `src` address:
 | `?embed=word-counter` | Word Counter         |
 | `?embed`              | All tools, with tabs |
 
-If the tool does not fit your page, change `height`.
+If the tool does not fit your page, change `height`. For a dark page, add `&theme=dark` to the address, or `&theme=auto` to follow the visitor's device.
 
 ## Run it locally
 

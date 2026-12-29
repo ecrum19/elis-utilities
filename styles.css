@@ -1,12 +1,12 @@
 /*
  * Visual language shared with the Ontology Companion Generator (OCG) site:
  * warm page, white bordered panels, IBM Plex type. The accent is plum instead of teal.
- * To recolor the site, change --color-accent and --color-accent-strong.
+ * To recolor the site, change --color-accent and --color-accent-strong, in both the light and dark theme.
  * Everything below derives from the tokens in :root.
  */
 
 :root {
-  color-scheme: light;
+  color-scheme: only light; /* "only" stops browsers from darkening the page, and QR codes, themselves. */
 
   /* Primitive colors */
   --color-page: #faf6ef;
@@ -48,6 +48,24 @@
   --radius-xl: 10px;
   --shadow-sm: 0 1px 2px color-mix(in srgb, var(--color-text) 5%, transparent);
   --transition: 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Set by js/theme.js. The derived colors above follow along. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-page: #191614;
+  --color-page-alt: #332d2a;
+  --color-panel: #231f1d;
+  --color-text: #ede8e2;
+  --color-muted: #aea69d;
+  --color-accent: #d69cc3;
+  --color-accent-strong: #ebc4de;
+  --color-border: #3d3632;
+  --color-danger: #f28b82;
+  --color-warning: #e9b46c;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
 }
 
 /* ---------- Base ---------- */
@@ -136,7 +154,7 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 12px;
   margin-bottom: 24px;
   padding: 18px 0 14px;
   border-bottom: 1px solid var(--color-border);
@@ -159,6 +177,7 @@ a:hover {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
+  margin-left: auto;
   gap: 2px;
 }
 
@@ -182,6 +201,39 @@ a:hover {
 .nav-link[aria-current="page"] {
   background: var(--color-active);
   color: var(--color-text);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .icon-moon,
+[data-theme="light"] .icon-sun {
+  display: none;
 }
 
 .site-footer {
@@ -408,7 +460,7 @@ textarea {
 select {
   appearance: none;
   padding-right: 32px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6672' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808791' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-position: right 10px center;
   background-repeat: no-repeat;
   background-size: 16px;
@@ -599,6 +651,7 @@ input.visually-hidden {
 }
 
 .qr-mount svg {
+  forced-color-adjust: none; /* Keep the real colors in high-contrast modes. */
   max-width: 100%;
   height: auto;
 }
@@ -759,6 +812,10 @@ input.visually-hidden {
   margin-top: 16px;
 }
 
+.embed-theme {
+  max-width: 280px;
+}
+
 .embed-help .button-row {
   align-items: center;
 }
@@ -783,7 +840,7 @@ input.visually-hidden {
   text-align: right;
 }
 
-[data-embed] :is(.brand, .intro, .embed-help, .site-footer),
+[data-embed] :is(.brand, .theme-toggle, .intro, .embed-help, .site-footer),
 [data-embed="tool"] .site-header {
   display: none;
 }
@@ -796,6 +853,10 @@ input.visually-hidden {
   padding: 16px 0;
 }
 
+[data-embed] .site-nav {
+  margin-left: -10px;
+}
+
 [data-embed] .site-header {
   margin-bottom: 20px;
   padding: 0 0 10px;
@@ -806,10 +867,6 @@ input.visually-hidden {
 @media (max-width: 860px) {
   .page-shell {
     width: calc(100% - 24px);
-  }
-
-  .site-nav {
-    margin-left: -10px;
   }
 
   .workspace {
@@ -831,6 +888,15 @@ input.visually-hidden {
 
   .qr-mount {
     min-height: 240px;
+  }
+}
+
+/* Title and theme toggle on one line, with the tools below. */
+@media (max-width: 600px) {
+  .site-nav {
+    order: 1;
+    width: 100%;
+    margin-left: -10px;
   }
 }
 
